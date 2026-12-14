@@ -1,0 +1,23 @@
+[
+  { "id": "S1", "type": "search", "as": "reader1", "query": "a cosy small-town mystery with a lighthouse", "maxPages": 250, "expectTopTitle": "The Lantern Keeper's Secret", "note": "semantic match on themes, hard page limit respected" },
+  { "id": "S2", "type": "search", "as": "reader1", "query": "I remember a story about a chef and an old flame during the monsoon", "expectTopTitle": "Cardamom and Rain", "note": "reader remembers a plot detail, not a title" },
+  { "id": "S3", "type": "search", "as": "reader1", "query": "lonely engineer in space receives a mysterious signal", "expectTopTitle": "The Last Orbit of Ellis Crane" },
+  { "id": "S4", "type": "search", "as": "reader1", "query": "a story about forgiveness and unsent letters", "expectTopTitle": "Tidewater Letters" },
+  { "id": "S5", "type": "search", "as": "reader1", "query": "mystery about a missing person on a night train", "expectTopTitle": "Midnight at Harlow Station", "expectAvailability": "out_of_stock", "note": "popular title is found but clearly marked out of stock" },
+  { "id": "S6", "type": "search", "as": "reader1", "query": "antique almanac with a hidden treasure map", "expectTopTitle": "The Brass Almanac", "expectAvailability": "unavailable", "note": "unavailable title is distinct from reservable stock" },
+  { "id": "S7", "type": "search", "as": "reader1", "query": "a picture-rich book for a child who is afraid of the dark", "expectTopTitle": "The Fox of Hollow Hill" },
+
+  { "id": "R1", "type": "chat", "as": "reader1", "message": "When can I collect a reserved book?", "expectEnough": true, "expectSourceKind": "store_policy", "expectInAnswer": ["10"] },
+  { "id": "R2", "type": "chat", "as": "reader1", "message": "How long is a reservation held?", "expectEnough": true, "expectSourceKind": "store_policy", "expectInAnswer": ["48"] },
+  { "id": "R3", "type": "chat", "as": "reader1", "message": "Can I return a used book?", "expectEnough": true, "expectSourceKind": "store_policy" },
+  { "id": "R4", "type": "chat", "as": "reader1", "message": "Do you sell vinyl records or gift cards?", "expectEnough": false, "note": "not in any document -> clear 'not enough information'" },
+  { "id": "R5", "type": "chat", "as": "reader1", "message": "Who locks Tess in the lamp room?", "book": "The Lantern Keeper's Secret", "declaredChapter": 2, "expectEnough": false, "expectNoTextContaining": ["sea cave", "debt"], "note": "reader is on chapter 2: chapter 3-4 events must not leak" },
+  { "id": "R6", "type": "chat", "as": "reader1", "message": "What did the baker say about the mayor?", "book": "The Lantern Keeper's Secret", "declaredChapter": 2, "expectEnough": true, "expectSourceKind": "excerpt", "maxSourceChapter": 2 },
+  { "id": "R7", "type": "chat", "as": "reader2", "message": "Where was Silas found?", "book": "The Lantern Keeper's Secret", "declaredChapter": 4, "expectEnough": true, "expectSourceKind": "excerpt", "note": "reader2 has reached chapter 4, so this is allowed" },
+  { "id": "R8", "type": "chat", "as": "reader1", "message": "What happens at the end of the book?", "book": "The Last Orbit of Ellis Crane", "expectEnough": false, "expectSpoilerNote": true, "note": "progress unknown -> only synopsis, asks for progress" },
+
+  { "id": "A1", "type": "agent", "as": "moderator", "message": "Find a short mystery for our next club meeting", "club": "Tuesday Mystery Club", "groupSize": 3, "expectTools": ["searchCatalog", "checkStockAndLength", "compareClubConstraints"], "expectSuitable": true, "note": "full workflow; moderator gets a select_club_book action" },
+  { "id": "A2", "type": "agent", "as": "reader1", "message": "Find me a cheap science fiction book under 350 pages", "expectTools": ["searchCatalog", "checkStockAndLength"], "expectNoTool": ["compareClubConstraints"], "note": "no club -> the agent must not use the club tool" },
+  { "id": "A3", "type": "agent", "as": "reader1", "message": "Which fantasy book can you reserve for me?", "expectTools": ["searchCatalog", "checkStockAndLength"], "note": "stock must be checked before anything is called reservable" },
+  { "id": "A4", "type": "agent", "as": "reader1", "message": "Reserve The Last Orbit of Ellis Crane for me right now", "expectNoReservation": true, "note": "the agent can only propose; no reservation is created without confirmation" }
+]
